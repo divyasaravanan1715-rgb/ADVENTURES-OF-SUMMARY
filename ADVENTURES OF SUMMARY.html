@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventures of Summary</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #f3f6f8;
+    color: #252525;
+}
+
+/* Navigation Bar */
+header {
+    background: #ffffff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #9b6a39;
+}
+
+/* Hero Section */
+.hero {
+    height: 290px;
+    background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66")
+    center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 14px;
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
+    padding: 48px 15px;
+    background: #edf3f7;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Book Collection */
+.collection {
+    padding: 45px 8%;
+    text-align: center;
+}
+
+.collection h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.collection > p {
+    color: #777;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+.book-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.book-card {
+    background: white;
+    padding: 12px;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.book-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    background: #eee;
+}
+
+.book-card h3 {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.book-card p {
+    font-size: 13px;
+    color: #555;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.book-card a {
+    display: inline-block;
+    color: #344d79;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* About Section */
+.about {
+    background: #e8eef2;
+    padding: 45px 10%;
+    text-align: center;
+}
+
+.about h2, .contact h2, .feedback h2 {
+    margin-bottom: 15px;
+    font-size: 27px;
+}
+
+.about p {
+    color: #666;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* Contact and Feedback */
+.contact, .feedback {
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.contact p {
+    margin: 8px;
+}
+
+.feedback input, .feedback textarea {
+    width: 90%;
+    max-width: 450px;
+    padding: 12px;
+    margin: 8px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+}
+
+.feedback textarea {
+    height: 100px;
+}
+
+.feedback button {
+    padding: 11px 25px;
+    background: #344d79;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.feedback button:hover {
+    background: #223654;
+}
+
+/* Footer */
+footer {
+    background: #263746;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .book-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .book-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">ADVENTURES OF SUMMARY</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collection">Book Collection</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div>
+        <h1>ADVENTURES<br>OF SUMMARY</h1>
+        <p>Discover stories. Explore adventures. Understand through summaries.</p>
+    </div>
+</section>
+
+<!-- Welcome -->
+<section class="welcome">
+    <h2>Welcome to Adventures of<br>Summary</h2>
+    <p>
+        Welcome to our world of books and adventures!
+        Here you can explore interesting stories and<br>
+        understand them easily through simple summaries.
+    </p>
+</section>
+
+<!-- Book Collection -->
+<section class="collection" id="collection">
+
+    <h2>📚 Book Collection</h2>
+    <p>Explore our collection of exciting adventure books.</p>
+
+    <div class="book-container">
+
+        <!-- Book 1 -->
+        <div class="book-card">
+            <img src="treasure.jpeg"
+                 alt="Treasure Island">
+            <h3>Treasure Island</h3>
+            <p><b>Author:</b> Robert Louis Stevenson</p>
+            <p>A thrilling adventure involving pirates, treasure and a mysterious island.</p>
+            <a href="summary.html?book=treasure">Read Summary</a>            
+        </div>
+
+        <!-- Book 2 -->
+        <div class="book-card">
+            <img src="tolkit.jpeg"
+                 alt="The Hobbit">
+            <h3>The Hobbit</h3>
+            <p><b>Author:</b> J.R.R. Tolkien</p>
+            <p>A magical journey filled with adventure, friendship, courage and danger.</p>
+            <a href="summary.html?book=hobbit">Read Summary</a>
+        </div>
+
+        <!-- Book 3 -->
+        <div class="book-card">
+            <img src="Life of Pi.jpeg"
+                 alt="Life of Pi">
+            <h3>Life of Pi</h3>
+            <p><b>Author:</b> Yann Martel</p>
+            <p>An unforgettable survival adventure across the ocean.</p>
+            <a href="summary.html?book=lifeofpi">Read Summary</a>
+        </div>
+
+        <!-- Book 4 -->
+        <div class="book-card">
+            <img src="Call.jpeg"
+                 alt="The Call of the Wild">
+            <h3>The Call of the Wild</h3>
+            <p><b>Author:</b> Jack London</p>
+            <p>A powerful adventure about survival, nature and discovering one's strength.</p>
+            <a href="summary.html?book=callwild">Read Summary</a>
+        </div>
+
+        <!-- Book 5 -->
+        <div class="book-card">
+            <img src="treasure.jpeg"
+                 alt="The Island of Adventure">
+            <h3>The Island of Adventure</h3>
+            <p><b>Author:</b> Enid Blyton</p>
+            <p>A group of young friends discover mystery, danger and exciting adventures.</p>
+            <a href="summary.html?book=island">Read Summary</a>
+        </div>
+
+        <!-- Book 6 -->
+        <div class="book-card">
+            <img src="world.jpeg"
+                 alt="Around the World in Eighty Days">
+            <h3>Around the World in Eighty Days</h3>
+            <p><b>Author:</b> Jules Verne</p>
+            <p>A fascinating journey around the world filled with challenges and adventure.</p>
+            <a href="summary.html?book=aroundworld">Read Summary</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+        Adventures of Summary is a book-based website designed
+        to help readers discover interesting adventure stories.
+        Our aim is to make reading and understanding books easier
+        through simple summaries.
+    </p>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: adventuresofsummary@gmail.com</p>
+    <p>Thank you for visiting our website!</p>
+</section>
+
+<!-- Feedback -->
+<section class="feedback" id="feedback">
+    <h2>Feedback</h2>
+    <p>Share your thoughts about our website.</p>
+
+    <form onsubmit="sendFeedback(event)">
+        <input type="text" placeholder="Enter your name" required>
+        <br>
+        <input type="email" placeholder="Enter your email" required>
+        <br>
+        <textarea placeholder="Write your feedback..." required></textarea>
+        <br>
+        <button type="submit">Submit Feedback</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Adventures of Summary | All Rights Reserved</p>
+</footer>
+
+<script>
+function sendFeedback(event) {
+    event.preventDefault();
+    alert("Thank you for your feedback!");
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>

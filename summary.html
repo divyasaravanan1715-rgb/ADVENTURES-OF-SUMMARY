@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Summary | Adventures of Summary</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f1f4f6;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 21px;
+}
+
+header a {
+    text-decoration: none;
+    color: #344d79;
+}
+
+/* Page Heading */
+.heading {
+    text-align: center;
+    padding: 35px 15px;
+    background: #dce8ef;
+}
+
+.heading h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* Summary Section */
+.summary-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    display: flex;
+    gap: 35px;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    border-radius: 8px;
+}
+
+.book-image {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.book-image img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+.book-details {
+    flex: 1;
+}
+
+.book-details h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.book-details p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.book-details h3 {
+    margin: 22px 0 10px;
+    color: #344d79;
+}
+
+.book-details ul {
+    margin-left: 22px;
+    line-height: 2;
+}
+
+/* Story Content */
+.story {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background: white;
+    line-height: 1.9;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-radius: 8px;
+}
+
+.story h2 {
+    margin-bottom: 15px;
+    color: #344d79;
+}
+
+.story p {
+    margin-bottom: 15px;
+}
+
+/* Footer */
+footer {
+    background: #263746;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 15px;
+    background: #344d79;
+    color: white;
+    padding: 11px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+@media(max-width:700px) {
+    .summary-container {
+        flex-direction: column;
+        margin: 20px;
+    }
+
+    .book-image {
+        width: 100%;
+        text-align: center;
+    }
+
+    .book-image img {
+        max-width: 230px;
+    }
+
+    .story {
+        margin: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>ADVENTURES OF SUMMARY</h2>
+    <a href="index.html">← Back to Home</a>
+</header>
+
+<section class="heading">
+    <h1>Book Summary</h1>
+    <p>Explore the story, characters and lessons behind every adventure.</p>
+</section>
+
+<section class="summary-container">
+
+    <div class="book-image">
+        <img id="bookCover" src="" alt="Book Cover">
+    </div>
+
+    <div class="book-details">
+        <h2 id="bookTitle">Treasure Island</h2>
+
+        <p><b>Author:</b> <span id="author"></span></p>
+
+        <p><b>Genre:</b> Adventure Fiction</p>
+
+        <h3>About the Book</h3>
+        <p id="description"></p>
+
+        <h3>Main Characters</h3>
+        <ul id="characters"></ul>
+
+        <h3>Moral / Lesson</h3>
+        <p id="lesson"></p>
+    </div>
+
+</section>
+
+<section class="story">
+    <h2>Complete Story Summary</h2>
+    <div id="storyContent"></div>
+
+    <a href="index.html#collection" class="back">
+        Back to Book Collection
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 Adventures of Summary | All Rights Reserved</p>
+</footer>
+
+<script>
+const books = {
+    treasure: {
+        title: "Treasure Island",
+        author: "Robert Louis Stevenson",
+        image: "library.jpeg",
+        description: "A thrilling adventure about pirates, hidden treasure and a mysterious island.",
+        characters: ["Jim Hawkins", "Long John Silver", "Dr. Livesey", "Squire Trelawney"],
+        lesson: "Courage, intelligence and loyalty help people overcome difficult situations.",
+        story: `
+        <p>Treasure Island tells the story of a young boy named Jim Hawkins.
+        One day, Jim discovers a mysterious treasure map belonging to an old sailor.
+        The map leads to an island where hidden treasure is believed to be buried.</p>
+
+        <p>Jim joins a sea voyage with Dr. Livesey and Squire Trelawney.
+        However, some members of the crew are secretly pirates who want the treasure
+        for themselves. Their leader is the clever and dangerous Long John Silver.</p>
+
+        <p>When the ship reaches the island, Jim faces many challenges.
+        He must use his courage and intelligence to survive the dangerous situations.
+        With the help of his friends, Jim works to protect the treasure and escape
+        from the pirates.</p>
+
+        <p>The story is an exciting adventure filled with mystery, friendship,
+        courage and unexpected events.</p>`
+    },
+
+    hobbit: {
+        title: "The Hobbit",
+        author: "J.R.R. Tolkien",
+        image: "tolkit.jpeg",
+        description: "A fantasy adventure about a hobbit who joins a journey to recover lost treasure.",
+        characters: ["Bilbo Baggins", "Gandalf", "Thorin Oakenshield", "Smaug"],
+        lesson: "Bravery and friendship can help us discover strengths we never knew we had.",
+        story: `
+        <p>Bilbo Baggins is a peaceful hobbit who enjoys a comfortable life.
+        His life changes when the wizard Gandalf visits him and introduces him
+        to a group of dwarves led by Thorin Oakenshield.</p>
+
+        <p>They invite Bilbo to join their journey to reclaim the dwarves'
+        lost treasure from the dragon Smaug. During the journey, Bilbo faces
+        many challenges and discovers his courage and intelligence.</p>
+
+        <p>He encounters mysterious creatures and makes important decisions
+        that help his companions. Through his adventures, Bilbo changes from
+        a quiet hobbit into a brave and resourceful hero.</p>`
+    },
+
+    lifeofpi: {
+        title: "Life of Pi",
+        author: "Yann Martel",
+        image: "Life of Pi.jpeg",
+        description: "An unforgettable survival adventure about a boy lost at sea.",
+        characters: ["Pi Patel", "Richard Parker", "Santosh Patel", "Gita Patel"],
+        lesson: "Hope, faith and determination can help us face difficult situations.",
+        story: `
+        <p>Life of Pi tells the story of a young Indian boy named Piscine Molitor Patel,
+        commonly known as Pi. His family decides to move to Canada along with their
+        zoo animals.</p>
+
+        <p>During the journey, a shipwreck occurs, and Pi finds himself stranded
+        on a lifeboat in the Pacific Ocean. Surprisingly, a Bengal tiger named
+        Richard Parker is also on the lifeboat.</p>
+
+        <p>Pi must learn to survive in the middle of the ocean. He faces hunger,
+        fear and uncertainty but continues to find ways to stay hopeful.</p>
+
+        <p>The story explores survival, imagination, faith and the strength
+        of the human spirit.</p>`
+    },
+
+    callwild: {
+        title: "The Call of the Wild",
+        author: "Jack London",
+        image: "Call.jpeg",
+        description: "A powerful adventure about survival, nature and discovering strength.",
+        characters: ["Buck", "John Thornton", "Perrault", "François"],
+        lesson: "Adaptability, courage and resilience are important for survival.",
+        story: `
+        <p>The story follows Buck, a strong dog who lives comfortably in California.
+        His peaceful life changes when he is taken to the Yukon during the gold rush.</p>
+
+        <p>There, Buck becomes a sled dog and experiences the harsh conditions
+        of the wilderness. He learns to adapt, become stronger and understand
+        the natural world around him.</p>
+
+        <p>His friendship with John Thornton becomes an important part of his life.
+        Eventually, Buck feels a strong connection to the wild and begins
+        to follow his natural instincts.</p>`
+    },
+
+    island: {
+        title: "The Island of Adventure",
+        author: "Enid Blyton",
+        image: "island.jpeg",
+        description: "A group of young friends discover mystery, danger and exciting adventures.",
+        characters: ["Philip Mannering", "Dinah Mannering", "Lucy-Ann", "Jack Trent"],
+        lesson: "Teamwork, friendship and curiosity help solve mysteries.",
+        story: `
+        <p>The Island of Adventure follows a group of children who discover
+        an exciting mystery during their holiday.</p>
+
+        <p>Philip, Dinah, Lucy-Ann and Jack explore an island and become involved
+        in a mysterious adventure. They encounter unexpected challenges and
+        uncover secrets that require courage and teamwork.</p>
+
+        <p>Through their journey, the children learn to trust one another,
+        solve problems and face difficult situations together.</p>`
+    },
+
+    aroundworld: {
+        title: "Around the World in Eighty Days",
+        author: "Jules Verne",
+        image: "aroundworld.jpeg",
+        description: "A fascinating journey around the world filled with challenges and adventure.",
+        characters: ["Phileas Fogg", "Passepartout", "Aouda", "Detective Fix"],
+        lesson: "Determination, patience and courage help us achieve our goals.",
+        story: `
+        <p>Phileas Fogg is a wealthy English gentleman who makes a bet that he
+        can travel around the world in eighty days.</p>
+
+        <p>He begins the journey with his loyal servant Passepartout.
+        They travel through different countries using trains, ships and
+        other forms of transport.</p>
+
+        <p>During their journey, they face unexpected delays, difficult
+        situations and exciting adventures. Detective Fix also follows them
+        because he suspects Fogg of being involved in a crime.</p>
+
+        <p>Despite all the challenges, Fogg remains determined to complete
+        his journey and prove that his plan is possible.</p>`
+    }
+};
+
+const params = new URLSearchParams(window.location.search);
+const bookKey = params.get("book") || "treasure";
+const book = books[bookKey] || books.treasure;
+
+document.getElementById("bookTitle").textContent = book.title;
+document.getElementById("author").textContent = book.author;
+document.getElementById("bookCover").src = book.image;
+document.getElementById("description").textContent = book.description;
+document.getElementById("lesson").textContent = book.lesson;
+document.getElementById("characters").innerHTML =
+    book.characters.map(name => `<li>${name}</li>`).join("");
+document.getElementById("storyContent").innerHTML = book.story;
+</script>
+
+</body>
+</html>
